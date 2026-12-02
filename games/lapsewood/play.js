@@ -98,3 +98,14 @@ document.getElementById('reset').addEventListener('click', () => {
   render(instructions);
 });
 render(instructions);
+
+const campaigns = new Map([
+  ['pixelpicked', 'pixelpicked_after_the_rain'],
+  ['lapsewood-site', 'lapsewood_website'],
+]);
+const sources = new URLSearchParams(window.location.search).getAll('from');
+const campaign = sources.length === 1 && campaigns.get(sources[0]);
+if (campaign) {
+  const storeLink = document.getElementById('app-store-link');
+  storeLink.href = 'https://apps.apple.com/app/apple-store/id6820984386?pt=120202877&ct=' + campaign + '&mt=8';
+}
