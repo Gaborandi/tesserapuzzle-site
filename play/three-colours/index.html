@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101020">
+  <meta name="description" content="Three regions need a 3. Work out which colour fits the highlighted cell in this free 5×5 Tessera Logic puzzle.">
+  <title>Which colour fits this cell? · Tessera</title>
+  <link rel="canonical" href="https://gaborandi.github.io/tesserapuzzle-site/play/three-colours/">
+  <link rel="icon" href="../01/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="puzzle.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="brand" href="../../" aria-label="Tessera home"><img src="../01/mark.svg" width="25" height="25" alt="">TESSERA</a>
+      <span>Logic · 5 × 5</span>
+    </header>
+    <div class="puzzle">
+      <section class="intro" aria-labelledby="question">
+        <h1 id="question">Which colour fits this cell?</h1>
+        <p>Three regions need a 3. Each must connect along its edges and contain 1–5 once each.</p>
+      </section>
+      <figure>
+        <div class="board">
+          <img id="board" src="opening.png" width="796" height="796" alt="A five-by-five board with three uncoloured 3s. The outlined 3 in row 3, column 2 is your target.">
+          <span class="target" aria-hidden="true"></span>
+        </div>
+      </figure>
+      <section class="interaction" aria-label="Choose a colour">
+        <div class="choices" role="group" aria-label="Colour for the outlined 3" id="choices" hidden>
+          <button type="button" data-colour="pink"><i aria-hidden="true"></i>Pink</button>
+          <button type="button" data-colour="green"><i aria-hidden="true"></i>Green</button>
+          <button type="button" data-colour="yellow"><i aria-hidden="true"></i>Yellow</button>
+        </div>
+        <noscript><p>Enable JavaScript to try an answer, or get the full game below.</p></noscript>
+        <p id="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+        <button type="button" id="replay" hidden>Try again</button>
+      </section>
+      <section class="download" aria-labelledby="download">
+        <h2 id="download">Play more in Tessera</h2>
+        <div class="stores">
+          <a id="apple" href="https://apps.apple.com/app/apple-store/id6773765192">App Store</a>
+          <a id="android" href="https://play.google.com/store/apps/details?id=com.tesserapuzzle.app">Google Play</a>
+        </div>
+        <p>Free with ads and optional in-app purchases.</p>
+      </section>
+      <details>
+        <summary>Read the board as text</summary>
+        <p>Rows run from top to bottom. Each row lists its five cells from left to right.</p>
+        <ol id="rows">
+          <li>3 empty, 1 pink, 4 pink, 3 blue, 5 blue.</li>
+          <li>2 pink, 5 pink, 4 green, 2 green, 4 blue.</li>
+          <li>3 empty, 3 empty (your target), 5 green, 1 green, 1 blue.</li>
+          <li>2 yellow, 4 yellow, 4 purple, 3 purple, 2 blue.</li>
+          <li>1 yellow, 5 yellow, 5 purple, 2 purple, 1 purple.</li>
+        </ol>
+      </details>
+    </div>
+  </main>
+</body>
+</html>
