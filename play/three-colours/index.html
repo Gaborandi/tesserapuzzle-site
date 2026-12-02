@@ -8,19 +8,33 @@
   <title>Which colour fits this cell? · Tessera</title>
   <link rel="canonical" href="https://gaborandi.github.io/tesserapuzzle-site/play/three-colours/">
   <link rel="icon" href="../01/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script src="puzzle.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="languages.js?v=2" defer></script>
+  <script src="puzzle.js?v=2" defer></script>
 </head>
 <body>
   <main>
     <header>
-      <a class="brand" href="../../" aria-label="Tessera home"><img src="../01/mark.svg" width="25" height="25" alt="">TESSERA</a>
-      <span>Logic · 5 × 5</span>
+      <div class="game-name">
+        <a class="brand" href="../../" aria-label="Tessera home" data-label="homeLabel"><img src="../01/mark.svg" width="25" height="25" alt="">TESSERA</a>
+        <span>Logic · 5 × 5</span>
+      </div>
+      <label class="language" hidden>
+        <span class="sr-only" data-copy="languageLabel">Language</span>
+        <select id="language-select">
+          <option lang="en" value="en">English</option>
+          <option lang="es" value="es">Español</option>
+          <option lang="pt-BR" value="pt-BR">Português (Brasil)</option>
+          <option lang="de" value="de">Deutsch</option>
+          <option lang="fr" value="fr">Français</option>
+          <option lang="ja" value="ja">日本語</option>
+        </select>
+      </label>
     </header>
     <div class="puzzle">
       <section class="intro" aria-labelledby="question">
-        <h1 id="question">Which colour fits this cell?</h1>
-        <p>Three regions need a 3. Each must connect along its edges and contain 1–5 once each.</p>
+        <h1 id="question" data-copy="question">Which colour fits this cell?</h1>
+        <p data-copy="rules">Three regions need a 3. Each must connect along its edges and contain 1–5 once each.</p>
       </section>
       <figure>
         <div class="board">
@@ -28,27 +42,27 @@
           <span class="target" aria-hidden="true"></span>
         </div>
       </figure>
-      <section class="interaction" aria-label="Choose a colour">
-        <div class="choices" role="group" aria-label="Colour for the outlined 3" id="choices" hidden>
-          <button type="button" data-colour="pink"><i aria-hidden="true"></i>Pink</button>
-          <button type="button" data-colour="green"><i aria-hidden="true"></i>Green</button>
-          <button type="button" data-colour="yellow"><i aria-hidden="true"></i>Yellow</button>
+      <section class="interaction" aria-label="Choose a colour" data-label="chooseLabel">
+        <div class="choices" role="group" aria-label="Colour for the outlined 3" data-label="groupLabel" id="choices" hidden>
+          <button type="button" data-colour="pink"><i aria-hidden="true"></i><span data-copy="pink">Pink</span></button>
+          <button type="button" data-colour="green"><i aria-hidden="true"></i><span data-copy="green">Green</span></button>
+          <button type="button" data-colour="yellow"><i aria-hidden="true"></i><span data-copy="yellow">Yellow</span></button>
         </div>
         <noscript><p>Enable JavaScript to try an answer, or get the full game below.</p></noscript>
         <p id="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
-        <button type="button" id="replay" hidden>Try again</button>
+        <button type="button" id="replay" data-copy="replay" hidden>Try again</button>
       </section>
       <section class="download" aria-labelledby="download">
-        <h2 id="download">Play more in Tessera</h2>
+        <h2 id="download" data-copy="downloadHeading">Play more in Tessera</h2>
         <div class="stores">
           <a id="apple" href="https://apps.apple.com/app/apple-store/id6773765192">App Store</a>
           <a id="android" href="https://play.google.com/store/apps/details?id=com.tesserapuzzle.app">Google Play</a>
         </div>
-        <p>Free with ads and optional in-app purchases.</p>
+        <p data-copy="disclosure">Free with ads and optional in-app purchases.</p>
       </section>
       <details>
-        <summary>Read the board as text</summary>
-        <p>Rows run from top to bottom. Each row lists its five cells from left to right.</p>
+        <summary data-copy="boardSummary">Read the board as text</summary>
+        <p data-copy="boardHelp">Rows run from top to bottom. Each row lists its five cells from left to right.</p>
         <ol id="rows">
           <li>3 empty, 1 pink, 4 pink, 3 blue, 5 blue.</li>
           <li>2 pink, 5 pink, 4 green, 2 green, 4 blue.</li>

@@ -62,3 +62,35 @@ details li { margin: 5px 0; }
   .download { grid-row: 3; }
   details { grid-row: 4; }
 }
+
+header { flex-wrap: wrap; }
+.language select {
+  min-height: 44px;
+  max-width: 100%;
+  font: inherit;
+  border: 1px solid #535170;
+  border-radius: 8px;
+  background: #24243b;
+  color: #f5f3fb;
+  padding: 4px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.game-name { display: contents; }
+@media (max-width: 480px) {
+  .game-name { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .game-name > span { font-size: .75rem; }
+}
+@media (max-width: 390px) and (max-height: 600px) {
+  header { margin-bottom: 8px; }
+  figure { width: min(100%, max(202px, 38vh)); }
+}
