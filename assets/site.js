@@ -27,6 +27,9 @@
 
   var I18N = {
     ar: {
+      "support.language.title": "كيف أغيّر لغة اللعبة؟",
+      "game.languages": "في اللعبة، افتح الإعدادات واختر اللغة. يمكنك اللعب بالإنجليزية أو الإسبانية أو البرتغالية البرازيلية أو الألمانية أو الفرنسية أو اليابانية.",
+      "game.restore": "في نمط Restore، بدّل مكان بلاطتين متجاورتين لإكمال منطقة مرقّمة. يختفي بلاط المنطقة، وقد يُكمل البلاط المتساقط منطقة أخرى.",
       "nav.modes": "الأنماط",
       "nav.look": "الشكل",
       "nav.challenge": "التحدي",
@@ -205,10 +208,13 @@
       "support.progress.body": "يحفظ التقدم محلياً على جهازك. إذا صدرت بيانات الحفظ سابقاً، يمكنك استيرادها. دون نسخة احتياطية لا يمكن استعادتها.",
       "support.ads.title": "كيف أزيل الإعلانات؟",
       "support.ads.body": "اشتر Tessera Premium من قسم Premium في الإعدادات. هذا فتح لمرة واحدة يزيل كل الإعلانات بشكل دائم.",
-      "support.modes.title": "ما أنواع الألغاز الثلاثة؟",
+      "support.modes.title": "كيف تعمل أنماط الألغاز في Tessera؟",
       "support.modes.body": "Logic: ارسم مناطق لا يتكرر فيها رقم. Chroma: امزج الألوان للوصول إلى هدف. Equate: اجمع أرقاماً بعمليات رياضية للوصول إلى قيمة."
     },
     es: {
+      "support.language.title": "¿Cómo cambio el idioma del juego?",
+      "game.languages": "En el juego, abre Ajustes y elige Idioma. Puedes jugar en inglés, español, portugués de Brasil, alemán, francés o japonés.",
+      "game.restore": "En Restore, intercambia dos fichas adyacentes para completar una región numerada. Sus fichas desaparecen y las que caen pueden completar otra región.",
       "nav.modes": "Modos",
       "nav.look": "Aspecto",
       "nav.challenge": "Desafio",
@@ -387,10 +393,13 @@
       "support.progress.body": "El progreso se guarda localmente en tu dispositivo. Si antes exportaste datos, puedes importarlos. Sin copia de seguridad no se puede recuperar.",
       "support.ads.title": "Como elimino los anuncios?",
       "support.ads.body": "Compra Tessera Premium desde la seccion Premium en Ajustes. Es una compra unica que elimina los anuncios permanentemente.",
-      "support.modes.title": "Cuales son los tres tipos de puzzle?",
+      "support.modes.title": "¿Cómo se juega en cada modo de Tessera?",
       "support.modes.body": "Logic: dibuja territorios donde no se repite ningun numero. Chroma: mezcla colores para igualar un objetivo. Equate: agrupa numeros con operaciones para alcanzar un valor."
     },
     fr: {
+      "support.language.title": "Comment changer la langue du jeu ?",
+      "game.languages": "Dans le jeu, ouvrez les réglages et choisissez la langue. Vous pouvez jouer en anglais, en espagnol, en portugais du Brésil, en allemand, en français ou en japonais.",
+      "game.restore": "Dans Restore, échangez deux cases voisines pour compléter une région numérotée. Ses cases disparaissent et celles qui tombent peuvent compléter une autre région.",
       "nav.modes": "Modes",
       "nav.look": "Aspect",
       "nav.challenge": "Defi",
@@ -569,13 +578,16 @@
       "support.progress.body": "La progression est stockee localement sur votre appareil. Si vous avez exporte une sauvegarde, vous pouvez l'importer. Sans sauvegarde, elle ne peut pas etre recuperee.",
       "support.ads.title": "Comment supprimer les publicites?",
       "support.ads.body": "Achetez Tessera Premium depuis la section Premium des reglages. C'est un achat unique qui supprime les publicites de facon permanente.",
-      "support.modes.title": "Quels sont les trois types de puzzle?",
+      "support.modes.title": "Comment fonctionnent les modes de jeu de Tessera ?",
       "support.modes.body": "Logic: tracez des territoires sans repetition de nombre. Chroma: melangez les couleurs pour atteindre une cible. Equate: groupez des nombres avec des operations pour atteindre une valeur."
     }
   };
 
   var EXTENDED_I18N = {
     de: {
+      "support.language.title": "Wie ändere ich die Spielsprache?",
+      "game.languages": "Öffne im Spiel die Einstellungen und wähle die Sprache. Du kannst auf Englisch, Spanisch, brasilianischem Portugiesisch, Deutsch, Französisch oder Japanisch spielen.",
+      "game.restore": "Tausche in Restore zwei benachbarte Plättchen, um ein Zahlengebiet zu vervollständigen. Seine Plättchen verschwinden. Die nachrückenden Plättchen können ein weiteres Gebiet vervollständigen.",
       "nav.modes": "Modi",
       "nav.look": "Design",
       "nav.challenge": "Herausforderung",
@@ -654,6 +666,9 @@
       "support.response": "Wir antworten normalerweise innerhalb von 24-48 Stunden."
     },
     pt: {
+      "support.language.title": "Como mudo o idioma do jogo?",
+      "game.languages": "No jogo, abra as configurações e escolha o idioma. Você pode jogar em inglês, espanhol, português do Brasil, alemão, francês ou japonês.",
+      "game.restore": "Em Restore, troque duas peças vizinhas de lugar para completar uma região numerada. As peças dessa região desaparecem, e as que caem podem completar outra região.",
       "nav.modes": "Modos",
       "nav.look": "Visual",
       "nav.challenge": "Desafio",
@@ -729,6 +744,9 @@
       "support.response": "Normalmente respondemos em 24-48 horas."
     },
     it: {
+      "support.language.title": "Come cambio la lingua del gioco?",
+      "game.languages": "Nel gioco, apri le impostazioni e scegli la lingua. Puoi giocare in inglese, spagnolo, portoghese brasiliano, tedesco, francese o giapponese.",
+      "game.restore": "In Restore, scambia due tessere adiacenti per completare una regione numerata. Le tessere della regione scompaiono e quelle che cadono possono completare un’altra regione.",
       "nav.modes": "Modalità",
       "nav.look": "Aspetto",
       "nav.challenge": "Sfida",
@@ -779,6 +797,9 @@
       "support.response": "Di solito rispondiamo entro 24-48 ore."
     },
     ja: {
+      "support.language.title": "ゲームの言語を変更するには？",
+      "game.languages": "ゲーム内の設定で言語を選べます。対応言語は英語、スペイン語、ポルトガル語（ブラジル）、ドイツ語、フランス語、日本語です。",
+      "game.restore": "Restoreでは、隣り合うタイルを入れ替えて、数字のエリアを完成させます。そのエリアのタイルが消え、落ちてきたタイルで別のエリアが完成することもあります。",
       "nav.modes": "モード",
       "nav.look": "見た目",
       "nav.challenge": "チャレンジ",
@@ -829,6 +850,9 @@
       "support.response": "通常 24-48 時間以内に返信します。"
     },
     ko: {
+      "support.language.title": "게임 언어는 어떻게 바꾸나요?",
+      "game.languages": "게임 설정에서 언어를 선택하세요. 영어, 스페인어, 브라질 포르투갈어, 독일어, 프랑스어, 일본어로 플레이할 수 있습니다.",
+      "game.restore": "Restore에서는 이웃한 두 타일의 위치를 바꿔 숫자 구역을 완성합니다. 완성한 구역의 타일이 사라지고, 떨어지는 타일이 다른 구역을 완성할 수도 있습니다.",
       "nav.modes": "모드",
       "nav.look": "디자인",
       "nav.challenge": "도전",
@@ -878,6 +902,9 @@
       "support.response": "보통 24-48시간 안에 답변합니다."
     },
     zh: {
+      "support.language.title": "如何更改游戏语言？",
+      "game.languages": "在游戏设置中选择语言。游戏支持英语、西班牙语、巴西葡萄牙语、德语、法语和日语。",
+      "game.restore": "在 Restore 模式中，交换两个相邻的方块，完成一个数字区域。该区域的方块会消除，落下的方块还有可能完成另一个区域。",
       "nav.modes": "模式",
       "nav.look": "外观",
       "nav.challenge": "挑战",
@@ -927,6 +954,9 @@
       "support.response": "我们通常会在 24-48 小时内回复。"
     },
     ru: {
+      "support.language.title": "Как изменить язык игры?",
+      "game.languages": "Откройте настройки игры и выберите язык. Можно играть на английском, испанском, бразильском португальском, немецком, французском или японском.",
+      "game.restore": "В режиме Restore поменяйте местами две соседние плитки, чтобы заполнить область числами. Её плитки исчезнут, а падающие плитки могут заполнить ещё одну область.",
       "nav.modes": "Режимы",
       "nav.look": "Вид",
       "nav.challenge": "Испытания",
@@ -976,6 +1006,9 @@
       "support.response": "Обычно мы отвечаем в течение 24-48 часов."
     },
     tr: {
+      "support.language.title": "Oyunun dilini nasıl değiştiririm?",
+      "game.languages": "Oyunda ayarları açıp dili seçin. İngilizce, İspanyolca, Brezilya Portekizcesi, Almanca, Fransızca veya Japonca oynayabilirsiniz.",
+      "game.restore": "Restore modunda, sayılı bir bölgeyi tamamlamak için komşu iki taşı yer değiştirin. Bölgedeki taşlar kaybolur ve düşen taşlar başka bir bölgeyi tamamlayabilir.",
       "nav.modes": "Modlar",
       "nav.look": "Görünüm",
       "nav.challenge": "Meydan okuma",
@@ -1025,6 +1058,9 @@
       "support.response": "Genellikle 24-48 saat içinde yanıt veririz."
     },
     hi: {
+      "support.language.title": "गेम की भाषा कैसे बदलें?",
+      "game.languages": "गेम की सेटिंग्स खोलकर भाषा चुनें। आप अंग्रेज़ी, स्पेनिश, ब्राज़ीली पुर्तगाली, जर्मन, फ़्रेंच या जापानी में खेल सकते हैं।",
+      "game.restore": "Restore में पास-पास की दो टाइलों की जगह बदलकर अंकों वाला एक क्षेत्र पूरा करें। उस क्षेत्र की टाइलें हट जाती हैं और नीचे गिरती टाइलों से एक और क्षेत्र पूरा हो सकता है।",
       "nav.modes": "मोड",
       "nav.look": "रूप",
       "nav.challenge": "चुनौती",
@@ -1074,6 +1110,9 @@
       "support.response": "हम आमतौर पर 24-48 घंटों में जवाब देते हैं।"
     },
     id: {
+      "support.language.title": "Bagaimana cara mengubah bahasa game?",
+      "game.languages": "Buka pengaturan dalam game dan pilih bahasa. Anda dapat bermain dalam bahasa Inggris, Spanyol, Portugis Brasil, Jerman, Prancis, atau Jepang.",
+      "game.restore": "Di Restore, tukar posisi dua ubin yang bersebelahan untuk melengkapi suatu wilayah angka. Ubin di wilayah itu menghilang, dan ubin yang jatuh bisa melengkapi wilayah lain.",
       "nav.modes": "Mode",
       "nav.look": "Tampilan",
       "nav.challenge": "Tantangan",
@@ -1123,6 +1162,9 @@
       "support.response": "Kami biasanya merespons dalam 24-48 jam."
     },
     nl: {
+      "support.language.title": "Hoe verander ik de taal van het spel?",
+      "game.languages": "Open in het spel de instellingen en kies je taal. Je kunt spelen in het Engels, Spaans, Braziliaans-Portugees, Duits, Frans of Japans.",
+      "game.restore": "Verwissel in Restore twee aangrenzende tegels om een gebied met cijfers te voltooien. De tegels in dat gebied verdwijnen en de vallende tegels kunnen een volgend gebied voltooien.",
       "nav.modes": "Modi",
       "nav.look": "Uiterlijk",
       "nav.challenge": "Uitdaging",
@@ -1172,6 +1214,9 @@
       "support.response": "We reageren meestal binnen 24-48 uur."
     },
     pl: {
+      "support.language.title": "Jak zmienić język gry?",
+      "game.languages": "Otwórz ustawienia gry i wybierz język. Możesz grać po angielsku, hiszpańsku, portugalsku w odmianie brazylijskiej, niemiecku, francusku lub japońsku.",
+      "game.restore": "W trybie Restore zamień miejscami dwa sąsiednie kafelki, aby uzupełnić obszar z liczbami. Jego kafelki znikną, a spadające kafelki mogą uzupełnić kolejny obszar.",
       "nav.modes": "Tryby",
       "nav.look": "Wygląd",
       "nav.challenge": "Wyzwania",
@@ -1221,6 +1266,9 @@
       "support.response": "Zwykle odpowiadamy w ciągu 24-48 godzin."
     },
     sv: {
+      "support.language.title": "Hur ändrar jag spelets språk?",
+      "game.languages": "Öppna spelets inställningar och välj språk. Du kan spela på engelska, spanska, brasiliansk portugisiska, tyska, franska eller japanska.",
+      "game.restore": "Byt plats på två intilliggande brickor i Restore för att fylla ett sifferområde. Områdets brickor försvinner och de fallande brickorna kan fylla ett nytt område.",
       "nav.modes": "Lägen",
       "nav.look": "Utseende",
       "nav.challenge": "Utmaning",
@@ -1270,6 +1318,9 @@
       "support.response": "Vi svarar vanligtvis inom 24-48 timmar."
     },
     vi: {
+      "support.language.title": "Làm thế nào để đổi ngôn ngữ trò chơi?",
+      "game.languages": "Mở phần cài đặt trong trò chơi để chọn ngôn ngữ. Bạn có thể chơi bằng tiếng Anh, Tây Ban Nha, Bồ Đào Nha (Brazil), Đức, Pháp hoặc Nhật.",
+      "game.restore": "Trong Restore, đổi chỗ hai ô liền kề để hoàn thành một vùng số. Các ô trong vùng đó biến mất và những ô rơi xuống có thể hoàn thành một vùng khác.",
       "nav.modes": "Chế độ",
       "nav.look": "Giao diện",
       "nav.challenge": "Thử thách",
