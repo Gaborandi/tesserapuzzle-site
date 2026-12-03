@@ -7,19 +7,37 @@
   <meta name="theme-color" content="#10101c">
   <link rel="canonical" href="https://gaborandi.github.io/tesserapuzzle-site/games/">
   <link rel="icon" href="assets/tessera.webp">
-  <link rel="stylesheet" href="games.css">
-  <script src="games.js" defer></script>
+  <link rel="stylesheet" href="games.css?v=1203">
+  <script src="games.js?v=1203" defer></script>
   <title>Gaborandi Games · Play in Your Browser</title>
 </head>
 <body>
   <a class="skip" href="#content">Skip to games</a>
   <header class="masthead shell">
     <a class="brand" href="./">Gaborandi</a>
-    <nav aria-label="Games"><a class="jump" href="#more-games">All games</a></nav>
+    <nav aria-label="Games"><a class="jump" href="#tessera">Play in browser</a></nav>
   </header>
   <main id="content" class="shell">
     <h1>Gaborandi games</h1>
-    <section class="feature" aria-labelledby="tessera-title">
+    <nav class="quick-list" aria-label="Get a game or jump to its preview">
+      <div class="quick tessera">
+        <a class="pick" href="#tessera" aria-label="See Tessera and play in your browser"><img src="assets/tessera.webp" width="38" height="38" alt="">Tessera<span aria-hidden="true">↓</span></a>
+        <div class="stores"><a href="https://apps.apple.com/app/id6773765192" aria-label="Get Tessera on the App Store">App Store</a><a data-tessera-play href="https://play.google.com/store/apps/details?id=com.tesserapuzzle.app" aria-label="Get Tessera on Google Play">Google Play</a></div>
+      </div>
+      <div class="quick neon-eye">
+        <a class="pick" href="#neon-eye" aria-label="See Neon Eye and play in your browser"><img src="assets/neon-eye.jpg" width="38" height="38" alt="">Neon Eye<span aria-hidden="true">↓</span></a>
+        <div class="stores"><a href="https://apps.apple.com/app/id6772494283" aria-label="Get Neon Eye on the App Store">App Store</a></div>
+      </div>
+      <div class="quick lapsewood">
+        <a class="pick" href="#lapsewood" aria-label="See Lapsewood and play in your browser"><img src="assets/lapsewood.jpg" width="38" height="38" alt="">Lapsewood<span aria-hidden="true">↓</span></a>
+        <div class="stores"><a href="https://apps.apple.com/app/id6820984386" aria-label="Get Lapsewood on the App Store">App Store</a></div>
+      </div>
+      <div class="quick tintsmith">
+        <a class="pick" href="#tintsmith" aria-label="See Tintsmith and play in your browser"><img src="assets/tintsmith.jpg" width="38" height="38" alt="">Tintsmith<span aria-hidden="true">↓</span></a>
+        <div class="stores"><a href="https://apps.apple.com/app/id6820236077" aria-label="Get Tintsmith on the App Store">App Store</a></div>
+      </div>
+    </nav>
+    <section id="tessera" class="feature" aria-labelledby="tessera-title">
       <div class="feature-copy">
         <img class="game-icon" src="assets/tessera.webp" width="56" height="56" alt="">
         <h2 id="tessera-title">Tessera</h2>
@@ -40,7 +58,7 @@
     <section id="more-games" aria-labelledby="more-title">
       <h2 id="more-title">More games to play</h2>
       <div class="games">
-        <article class="card neon">
+        <article id="neon-eye" class="card neon">
           <img class="card-art" src="assets/neon-eye-game.webp" alt="Neon Eye’s needle circling a bright target arc" width="720" height="436" loading="lazy">
           <div class="card-body">
             <div class="card-title"><img class="game-icon" src="assets/neon-eye.jpg" width="42" height="42" alt=""><h3>Neon Eye</h3></div>
@@ -49,7 +67,7 @@
             <div class="details"><a href="https://gaborandi.github.io/neon-eye-privacy/">Neon Eye website</a><a href="https://apps.apple.com/app/id6772494283" aria-label="Neon Eye on the App Store">App Store</a></div>
           </div>
         </article>
-        <article class="card lapse">
+        <article id="lapsewood" class="card lapse">
           <img class="card-art" src="assets/lapsewood-game.webp" alt="Lapsewood’s Seeds and Water garden board" width="720" height="436" loading="lazy">
           <div class="card-body">
             <div class="card-title"><img class="game-icon" src="assets/lapsewood.jpg" width="42" height="42" alt=""><h3>Lapsewood</h3></div>
@@ -58,7 +76,7 @@
             <div class="details"><a href="https://gaborandi.github.io/patina-site/">Lapsewood website</a><a href="https://apps.apple.com/app/id6820984386" aria-label="Lapsewood on the App Store">App Store</a></div>
           </div>
         </article>
-        <article class="card tint">
+        <article id="tintsmith" class="card tint">
           <img class="card-art" src="assets/tintsmith-game.webp" alt="A cherry blossom pink mixture in Tintsmith’s color bowl" width="720" height="436" loading="lazy">
           <div class="card-body">
             <div class="card-title"><img class="game-icon" src="assets/tintsmith.jpg" width="42" height="42" alt=""><h3>Tintsmith</h3></div>

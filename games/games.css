@@ -72,3 +72,32 @@ footer { display: flex; justify-content: space-between; align-items: center; pad
 @media (forced-colors: active) {
   .button, .game-icon, .card { border: 1px solid ButtonText; }
 }
+
+/* Keep the store choices within reach before the first gameplay image. */
+.quick-list { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:24px; }
+.quick { display:flex;flex-direction:column;gap:10px;border:1px solid var(--line);background:#1c192d;border-radius:17px;padding:12px; }
+.neon-eye { --accent:#8cebf5; }
+.lapsewood { --accent:#d9e7ad; }
+.tintsmith { --accent:#f8bece; }
+.pick,.stores a { display:flex;align-items:center;min-height:44px;text-decoration:none; }
+.pick { gap:9px;font-weight:730;line-height:1.2;letter-spacing:-.02em; }
+.pick img { border-radius:10px; }
+.pick span { color:var(--accent);margin-left:auto; }
+.stores { display:flex;gap:6px;flex-wrap:wrap;margin-top:auto; }
+.stores a { flex:1 1 auto;justify-content:center;text-align:center;font-size:.88rem;font-weight:700;border-radius:10px;padding:7px 9px;color:#171426;background:var(--accent); }
+.stores a:hover { filter:brightness(1.1); }
+.pick:hover { text-decoration:underline; }
+.feature,.card { scroll-margin-top:10px; }
+@media (max-width:1000px) {
+  .quick-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:600px) {
+  .quick-list { grid-template-columns:1fr;gap:7px;margin-bottom:18px; }
+  .quick { flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:7px 10px;border-radius:14px; }
+  .pick { flex:1 1 auto; }
+  .pick span { margin-left:0; }
+  .stores { margin:0;flex:0 1 auto; }
+  .stores a { min-width:98px; }
+  .quick.tessera .stores { flex:1 1 100%; }
+}
+@media (forced-colors:active) { .stores a { border:1px solid ButtonText; } }
