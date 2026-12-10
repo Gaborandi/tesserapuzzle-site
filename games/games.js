@@ -4,7 +4,7 @@
   const allowed = ['instagram', 'tiktok', 'youtube', 'facebook', 'share', 'whatsapp', 'instagram_story'];
   if (sources.length !== 1 || !allowed.includes(sources[0])) return;
   const src = sources[0];
-  const apps = ['6773765192', '6772494283', '6820984386', '6820236077'];
+  const apps = ['6773765192', '6772494283', '6820984386', '6820236077', '6833091334'];
   const playTags = new URLSearchParams({
     utm_source: src, utm_medium: 'social', utm_campaign: 'studio_nov26'
   });
@@ -18,7 +18,7 @@
       playTags.forEach((value, key) => url.searchParams.set(key, value));
       url.searchParams.set('referrer', playTags.toString());
     } else if (url.origin === location.origin && !link.getAttribute('href').startsWith('#')) {
-      if (/\/games\/(?:neon-eye\/|lapsewood\/|tintsmith\/)?$/.test(url.pathname)) {
+      if (/\/games\/(?:catch-fire\/|neon-eye\/|lapsewood\/|tintsmith\/)?$/.test(url.pathname)) {
         url.searchParams.set('src', src);
       } else if (url.pathname.endsWith('/daily/')) {
         url.searchParams.set('s', src);

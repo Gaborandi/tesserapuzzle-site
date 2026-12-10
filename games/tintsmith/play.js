@@ -3,7 +3,13 @@ const mixButton = document.getElementById('mix');
 const swatch = document.getElementById('mixture');
 const statusLine = document.getElementById('status');
 const required = 6;
-const targetRecipe = '1,5,0';
+const daily=new URLSearchParams(location.search).get('daily')==='1';
+const [targetRecipe,shade]=daily ? window.TodayPaint : ["1,5,0","Cherry Blossom"];
+if(daily){
+ document.getElementById('demo').textContent=shade;
+ document.querySelector('.play-description').textContent='Match today’s target with six units of simulated paint.';
+ document.querySelector('.help p').textContent='Use six drops in total. The target uses '+targetRecipe.split(',').filter(Number).length+' different pigments. Compare the two swatches after every mix.';
+}
 const pigments = ['Vermilion','Lead White','Prussian Blue'];
 let units = [0,0,0];
 let colors;
@@ -61,9 +67,14 @@ mixButton.addEventListener('click', () => {
   const mixtureColor = colors?.[recipe];
   if (!mixtureColor) return;
   swatch.style.backgroundColor = mixtureColor;
-  statusLine.textContent = recipe === targetRecipe
-    ? 'You matched Cherry Blossom pink. One Vermilion and five Lead White.'
-    : 'This mixture is a different shade. Change the recipe and try again.';
+  if(recipe===targetRecipe){
+    statusLine.textContent='You matched '+shade+'! '+units.map((v,i)=>v?v+' '+pigments[i]:'').filter(Boolean).join(' + ')+'.';
+    window.GaboRound?.finish();
+  }else{
+    const goal=targetRecipe.split(',').map(Number);
+    const less=units.findIndex((n,i)=>n>goal[i]),more=units.findIndex((n,i)=>n<goal[i]);
+    statusLine.textContent='Try replacing one '+pigments[less]+' with one '+pigments[more]+'.';
+  }
 });
 document.getElementById('reset').addEventListener('click', () => {
   units = [0,0,0];
@@ -77,7 +88,9 @@ fetch('mixes.json').then(response => {
   if (!response.ok) throw Error('Pigment palette could not be read.');
   return response.json();
 }).then(table => {
+  if(!table[targetRecipe])throw Error('Missing shade');
   colors = table;
+  document.querySelector('.target').style.backgroundColor=table[targetRecipe];
   render();
 }).catch(() => {
   statusLine.textContent = 'The mixing palette is unavailable. Reload to retry.';

@@ -2,7 +2,18 @@ const garden = document.getElementById('garden');
 const statusLine = document.getElementById('status');
 const undo = document.getElementById('undo');
 const map = ['seed', 'seed', null, 'cloud', 'seed', 'cloud', null, null, 'seed'];
-const targets = [0, 1, 4, 8];
+if(new URLSearchParams(location.search).get('daily')==='1'){
+  const original=map.slice();
+  const turn=window.GaboRound.day%8;
+  original.forEach((v,i)=>{
+    let x=i%3,y=Math.floor(i/3);
+    if(turn>=4)x=2-x;
+    for(let j=0;j<turn%4;j++)[x,y]=[2-y,x];
+    map[y*3+x]=v;
+  });
+  document.getElementById('demo').textContent='Today’s garden';
+}
+const targets = map.flatMap((v,i)=>v==='seed'?[i]:[]);
 const plants = ['seed','sprout','bush','tree','old_tree','fallen_log','soil'];
 const water = ['water','ice','mist','cloud','rain'];
 const names = { seed:'Seed', sprout:'Sprout', bush:'Bush', tree:'Tree', old_tree:'Old tree',
@@ -38,6 +49,7 @@ function render(message) {
   const growing = totalGrown();
   document.getElementById('moves').textContent = moves + (moves === 1 ? ' tap left' : ' taps left');
   document.getElementById('grown').textContent = growing + ' of 4 plants growing';
+  if(growing===4)window.GaboRound?.finish();
   const done = growing === 4 || moves === 0;
   current.forEach((state, index) => {
     if (!state) return;
@@ -89,7 +101,7 @@ undo.addEventListener('click', () => {
   current = history.pop();
   changed = [];
   render('Last tap and its chain undone.');
-  if (!history.length) tileNodes[0].focus();
+  if (!history.length) tileNodes.find(n=>n.tagName==="BUTTON").focus();
 });
 document.getElementById('reset').addEventListener('click', () => {
   history = [];

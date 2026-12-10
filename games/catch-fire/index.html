@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catch Fire · One spark · Gaborandi</title>
+<link rel="canonical" href="https://gaborandi.github.io/tesserapuzzle-site/games/catch-fire/">
+<link rel="icon" href="../assets/catch-fire.png"><link rel="stylesheet" href="../games.css"><link rel="stylesheet" href="../play.css">
+<script src="../games.js?v=1211" defer></script><script src="../round.js?v=1211" defer></script><script src="play.js?v=1211" defer></script>
+<style>
+.stage{background:#0b1528;--outline:#465370}.sky{width:min(100%,420px);aspect-ratio:1.32;position:relative;margin:auto}
+svg{width:100%;height:100%}.star{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;font:16px system-ui;border:1px solid #9db5d4;color:white;background:#162844;border-radius:50%;cursor:pointer}
+.star:before{content:'✦';display:block;line-height:16px;color:#ffda92}.star.lit{background:#ffda92;color:#181c27}.lit:before{color:#181c27}
+.star:hover{border:2px solid white}#status{text-align:center}
+</style></head>
+<body class="play-page"><header class="masthead shell"><a class="brand" href="../">Gaborandi</a><a href="../">All games</a></header>
+<main class="shell"><div class="play-shell"><h1>Catch Fire</h1>
+<p class="play-description">Pick one star to light all nine. Light travels along the arrows, then each newly lit star passes it on.</p>
+<section class="stage"><h2 id="demo" class="stage-title">Today’s sky</h2>
+<div class="sky"><svg aria-hidden="true" viewBox="0 0 396 300"><defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="4" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#ffe1a6"/></marker></defs></svg></div>
+<p id="status" role="status">Which star can reach every other star?</p><button class="button secondary" id="reset">Try again</button></section>
+<p class="play-description">This browser puzzle uses arrows to show reach. In the app, stars send waves of different shapes and sizes.</p>
+<div class="after-play"><a class="button primary" href="https://apps.apple.com/app/id6833091334">Get Catch Fire on the App Store</a></div>
+<footer><a href="../">More Gaborandi games</a></footer></div></main></body></html>

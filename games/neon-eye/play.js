@@ -6,7 +6,9 @@ const hitsLabel = document.getElementById('hits');
 const target = document.getElementById('target');
 const needle = document.getElementById('needle');
 const slow = matchMedia('(prefers-reduced-motion: reduce)');
-const centers = [65, 186, 296, 112, 239, 47];
+const daily = new URLSearchParams(location.search).get('daily') === '1';
+const centers = [65, 186, 296, 112, 239, 47].map((v,i)=>daily ? 45+(v+window.GaboRound.day*(i*2+7))%270 : v);
+if(daily)document.getElementById('demo').textContent='Today’s six taps';
 const wrap = angle => (angle % 360 + 360) % 360;
 const arcWidth = () => 54 - 3 * attempt;
 let attempt = 0;
@@ -72,6 +74,7 @@ strike.addEventListener('click', () => {
   publishBoard();
   if (attempt === centers.length - 1) {
     phase = 'complete';
+    window.GaboRound?.finish();
     strike.textContent = 'Play again';
     statusLine.textContent = (hit ? 'Hit. ' : 'Miss. ') + 'Round complete. ' + hits + ' of ' + centers.length + ' hits.';
   } else {
