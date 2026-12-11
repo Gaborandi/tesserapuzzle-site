@@ -22,7 +22,7 @@
         url.searchParams.set('src', src);
       } else if (url.pathname.endsWith('/daily/')) {
         url.searchParams.set('s', src);
-      } else if (url.pathname.endsWith('/play/01/') && ['instagram','youtube'].includes(src)) {
+      } else if (url.pathname.endsWith('/play/01/') && ['instagram','youtube','tiktok'].includes(src)) {
         url.searchParams.set('src', src);
       } else continue;
     } else continue;

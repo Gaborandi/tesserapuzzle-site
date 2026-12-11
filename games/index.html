@@ -2,21 +2,21 @@
 <title>Gaborandi Daily Games · Five games to play today</title>
 <meta name="description" content="Mix a colour, draw regions, light stars, grow a garden and test your timing. Play five free browser challenges and explore the full games.">
 <link rel="canonical" href="https://gaborandi.github.io/tesserapuzzle-site/games/">
-<link rel="icon" href="assets/tintsmith.jpg"><link rel="stylesheet" href="desk.css?v=1211">
-<script src="games.js?v=1211" defer></script><script src="round.js?v=1211" defer></script><script src="shades.js?v=1211" defer></script><script defer src="../daily/generator.js"></script><script defer src="board.js"></script></head>
-<body><a class="skip" href="#games">Skip to games</a><header><strong>Gaborandi</strong><time title="UTC date" id="date">Daily edition</time></header>
-<main><div class="intro"><div><h1>Daily games</h1><p>Five games. Free to play here. No sign-up.</p></div>
-<div class="score"><div id="stamps"></div><span id="progress">0 of 5 today</span> · <span id="streak">0 day streak</span></div></div>
+<link rel="icon" href="assets/tintsmith.jpg"><link rel="stylesheet" href="desk.css?v=1211b">
+<script src="games.js?v=1211b" defer></script><script src="round.js?v=1211" defer></script><script src="shades.js?v=1211" defer></script><script defer src="../daily/generator.js"></script><script defer src="board.js"></script><script src="cards.js" defer></script></head>
+<body><a class="skip" href="#games">Skip to games</a><header><strong><i aria-hidden="true"></i>Gaborandi</strong><time title="UTC date" id="date">Daily edition</time></header>
+<main><div class="intro"><div><h1>Pick a game.</h1><p>Five daily challenges. Play free in your browser.</p></div>
+<div class="score"><div id="stamps"></div><span id="progress">0 of 5 today</span> · <span id="streak">0 day streak</span><button id="share">Share my round</button></div></div>
 <nav id="games" aria-label="Find a game"><a href="#tintsmith"><img src="assets/tintsmith.jpg" width="40" height="40" alt="">Tintsmith</a>
 <a href="#tessera"><img src="assets/tessera.webp" width="40" height="40" alt="">Tessera</a>
 <a href="#catch-fire"><img src="assets/catch-fire.png" width="40" height="40" alt="">Catch Fire</a>
 <a href="#lapsewood"><img src="assets/lapsewood.jpg" width="40" height="40" alt="">Lapsewood</a>
 <a href="#neon-eye"><img src="assets/neon-eye.jpg" width="40" height="40" alt="">Neon Eye</a>
-</nav><div class="share"><span>Browser rounds reset at 00:00 UTC</span><button id="share">Share my round</button></div><p id="copyResult" role="status"></p><article id="tintsmith"><a class="art" href="tintsmith/?daily=1" aria-label="Play Tintsmith"><span class="paint"><span id="sample" aria-hidden="true"></span><span class="recipe"><i></i><i></i><i></i></span><span id="shade">Mix six drops</span></span></a>
+</nav><p id="copyResult" role="status"></p><div class="deck"><article id="tintsmith"><a class="art" href="tintsmith/?daily=1" aria-label="Play Tintsmith"><span class="paint"><span id="sample" aria-hidden="true"></span><span class="recipe"><i></i><i></i><i></i></span><span id="shade">Mix six drops</span></span></a>
 <div class="copy"><div class="identity"><img src="assets/tintsmith.jpg" width="40" height="40" alt=""><h2>Tintsmith</h2><span data-complete="tintsmith"></span></div>
-<h3>Six drops. One colour.</h3><p>Can you mix today’s shade with just three pigments?</p><div class="actions"><a class="start" href="tintsmith/?daily=1">Mix today’s colour <span aria-hidden="true">↗</span></a><a href="tintsmith/">Cherry Blossom</a></div>
-<div class="stores"><a href="https://apps.apple.com/app/id6820236077" aria-label="Tintsmith on the App Store">App Store</a></div>
-</div><section class="guide"><h4>Inside the app</h4><dl>
+<p>Mix today’s shade with six drops of paint.</p><div class="actions"><a class="start" href="tintsmith/?daily=1">Mix colours <span aria-hidden="true">↗</span></a><a href="tintsmith/">Try Cherry Blossom</a></div>
+<div class="stores"><a href="https://apps.apple.com/app/id6820236077" aria-label="Tintsmith on the App Store">App Store <span aria-hidden="true">↗</span></a></div>
+</div><section class="guide"><h3>Inside Tintsmith</h3><dl>
 <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 24Q6 15 15 18T26 7M4 20v6h6M20 7h6v6"/></svg>Journey</dt><dd>Mix your way through six acts.</dd></div>
 <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 7h6q6 0 6 5q0-5 6-5h6v17h-6q-6 0-6 3q0-3-6-3H4zM16 12v15"/></svg>Library</dt><dd>Revisit your colours after one Journey plate.</dd></div>
 <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v4m0 16v4M4 16h4m16 0h4M8 8l2 2m12 12 2 2M8 24l2-2m12-12 2-2M16 11a5 5 0 1 0 .01 0"/></svg>Salon</dt><dd>A daily mix and weekly work after three plates.</dd></div>
@@ -26,9 +26,9 @@
 </dl><p><b>Eight plate formats</b> Match colour or value, use a limited palette, rescue a mix, use every unit, transform a colour, build on a mother colour or glaze a base.</p><a href="https://gaborandi.github.io/tintsmith-site/">Tintsmith website</a></section></article>
 <article id="tessera"><a class="art" href="../daily/" aria-label="Play Tessera" id="dailyBoard"><img src="assets/tessera-board.webp" alt=""></a>
 <div class="copy"><div class="identity"><img src="assets/tessera.webp" width="40" height="40" alt=""><h2>Tessera</h2><span data-complete="tessera"></span></div>
-<h3>The numbers stay. You draw the regions.</h3><p>Divide the board into five connected regions. Each needs 1 to 5 exactly once.</p><div class="actions"><a class="start" href="../daily/">Play daily Logic <span aria-hidden="true">↗</span></a><a href="../play/01/">Guided Logic</a></div>
-<div class="stores"><a href="https://apps.apple.com/app/id6773765192" aria-label="Tessera on the App Store">App Store</a><a data-tessera-play href="https://play.google.com/store/apps/details?id=com.tesserapuzzle.app">Google Play</a></div>
-</div><section class="guide"><h4>Inside the app</h4><dl>
+<p>Make five regions. Each needs the numbers 1 to 5 exactly once.</p><div class="actions"><a class="start" href="../daily/">Play Logic <span aria-hidden="true">↗</span></a><a href="../play/01/">Learn to play</a></div>
+<div class="stores"><a href="https://apps.apple.com/app/id6773765192" aria-label="Tessera on the App Store">App Store <span aria-hidden="true">↗</span></a><a data-tessera-play href="https://play.google.com/store/apps/details?id=com.tesserapuzzle.app">Google Play <span aria-hidden="true">↗</span></a></div>
+</div><section class="guide"><h3>Inside Tessera</h3><dl>
 <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h22v22H5zM5 13h14v14M13 5v8M19 19h8"/></svg>Logic</dt><dd>Draw regions without repeating a number.</dd></div>
 <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 8a8 8 0 1 0 .1 0M20 8a8 8 0 1 0 .1 0"/></svg>Chroma</dt><dd>Connect primary colours to match a recipe.</dd></div>
 <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M25 9V6H7l10 10L7 26h18v-3"/></svg>Equate</dt><dd>Group numbers to meet arithmetic targets.</dd></div>
@@ -36,18 +36,18 @@
 </dl><p><b>Ways to play</b> Journey, Daily, Free Play, Rush, Echo, Fog and the eight-round Run. Look for the Weekly Mosaic and Solo League as you progress.</p><a href="../">Tessera website</a></section></article>
 <article id="catch-fire"><a class="art" href="catch-fire/" aria-label="Play Catch Fire"><img src="assets/sky.jpg" alt=""></a>
 <div class="copy"><div class="identity"><img src="assets/catch-fire.png" width="40" height="40" alt=""><h2>Catch Fire</h2><span data-complete="catch-fire"></span></div>
-<h3>One spark. How far will it travel?</h3><p>In the browser round, follow the arrows to find the star that lights the sky.</p><div class="actions"><a class="start" href="catch-fire/">Light the sky <span aria-hidden="true">↗</span></a><a href="catch-fire/?practice=1">Practice sky</a></div>
-<div class="stores"><a href="https://apps.apple.com/app/id6833091334" aria-label="Catch Fire on the App Store">App Store</a></div>
-</div><section class="guide"><h4>Inside the app</h4><dl>
+<p>Find the one star that lights all nine in a single chain.</p><div class="actions"><a class="start" href="catch-fire/">Light the sky <span aria-hidden="true">↗</span></a><a href="catch-fire/?practice=1">Practice sky</a></div>
+<div class="stores"><a href="https://apps.apple.com/app/id6833091334" aria-label="Catch Fire on the App Store">App Store <span aria-hidden="true">↗</span></a></div>
+</div><section class="guide"><h3>Inside Catch Fire</h3><dl>
 <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 24Q6 15 15 18T26 7M4 20v6h6M20 7h6v6"/></svg>Journey</dt><dd>Choose the best starting star across 232 skies.</dd></div>
 <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7h22v20H5zM5 13h22M11 4v6m10-6v6M11 20l4 3 6-6"/></svg>Daily</dt><dd>One Star, Twin Night, Two Fires, Dark Night, Comet Night, Star Rush and Supernova Night rotate through the week.</dd></div>
 <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 16C0-6 0 38 16 16S32 38 16 16"/></svg>Endless Sky</dt><dd>Build chains and earn extra taps in Calm, Classic or Expert.</dd></div>
 </dl></section></article>
 <article id="lapsewood"><a class="art" href="lapsewood/?daily=1" aria-label="Play Lapsewood"><img src="assets/lapsewood-game.webp" alt=""></a>
 <div class="copy"><div class="identity"><img src="assets/lapsewood.jpg" width="40" height="40" alt=""><h2>Lapsewood</h2><span data-complete="lapsewood"></span></div>
-<h3>Wake a sleeping garden.</h3><p>In this three-tap challenge, turn clouds into rain and grow four seeds.</p><div class="actions"><a class="start" href="lapsewood/?daily=1">Grow today’s garden <span aria-hidden="true">↗</span></a><a href="lapsewood/">Seeds and Water</a></div>
-<div class="stores"><a href="https://apps.apple.com/app/id6820984386" aria-label="Lapsewood on the App Store">App Store</a></div>
-</div><section class="guide"><h4>Inside the app</h4><dl>
+<p>Grow four seeds with three taps. Where should it rain first?</p><div class="actions"><a class="start" href="lapsewood/?daily=1">Grow a garden <span aria-hidden="true">↗</span></a><a href="lapsewood/">Seeds and Water</a></div>
+<div class="stores"><a href="https://apps.apple.com/app/id6820984386" aria-label="Lapsewood on the App Store">App Store <span aria-hidden="true">↗</span></a></div>
+</div><section class="guide"><h3>Inside Lapsewood</h3><dl>
 <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 5h9v9H5zM18 5h9v9h-9zM5 18h9v9H5zM22 17v10m-5-5h10"/></svg>Puzzles</dt><dd>Advance time and learn how neighbouring tiles interact.</dd></div>
 <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V14L16 5l10 9v12H6ZM13 26v-8h6v8"/></svg>Restoration</dt><dd>Earn three stars to start repairing the landscape.</dd></div>
 <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V15Q5 16 4 6q12 0 12 9M16 21q0-11 12-11-1 11-12 11"/></svg>Your Garden</dt><dd>Visit the plants you have grown.</dd></div>
@@ -56,12 +56,12 @@
 </dl><a href="https://gaborandi.github.io/patina-site/">Lapsewood website</a></section></article>
 <article id="neon-eye"><a class="art" href="neon-eye/?daily=1" aria-label="Play Neon Eye"><img src="assets/neon-eye-game.webp" alt=""></a>
 <div class="copy"><div class="identity"><img src="assets/neon-eye.jpg" width="40" height="40" alt=""><h2>Neon Eye</h2><span data-complete="neon-eye"></span></div>
-<h3>Trust your timing.</h3><p>Stop the needle inside the arc. You have six chances to get it right.</p><div class="actions"><a class="start" href="neon-eye/?daily=1">Try six taps <span aria-hidden="true">↗</span></a><a href="neon-eye/">Timing practice</a></div>
-<div class="stores"><a href="https://apps.apple.com/app/id6772494283" aria-label="Neon Eye on the App Store">App Store</a></div>
-</div><section class="guide"><h4>Inside the app</h4><dl>
+<p>Stop the needle inside the glowing arc. How many of six can you hit?</p><div class="actions"><a class="start" href="neon-eye/?daily=1">Test your timing <span aria-hidden="true">↗</span></a><a href="neon-eye/">Timing practice</a></div>
+<div class="stores"><a href="https://apps.apple.com/app/id6772494283" aria-label="Neon Eye on the App Store">App Store <span aria-hidden="true">↗</span></a></div>
+</div><section class="guide"><h3>Inside Neon Eye</h3><dl>
 <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 28V5q5-3 11 0t10 0v13q-5 3-10 0T6 18"/></svg>Campaign</dt><dd>Learn the timing stage by stage.</dd></div>
 <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 17h6l4-12 6 22 4-10h6"/></svg>Flux</dt><dd>Survive wave after wave for a high score.</dd></div>
 <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7h22v20H5zM5 13h22M11 4v6m10-6v6M11 20l4 3 6-6"/></svg>Daily</dt><dd>Take on the day’s challenge.</dd></div>
 <div><dt><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 5a11 11 0 1 0 .01 0M16 11a5 5 0 1 0 .01 0M16 16l9-9"/></svg>Practice</dt><dd>Rehearse a stage without chasing a ranking.</dd></div>
 </dl><a href="https://gaborandi.github.io/neon-eye-privacy/">Neon Eye website</a></section></article>
-<footer>Some app modes unlock with progress. Daily stamps stay on this device and do not sync with the apps. Finish any game each day to keep your streak.<br><a href="../privacy/">Privacy</a> · <a href="../">Tessera home</a></footer></main></body></html>
+</div><footer>Rounds reset at 00:00 UTC. Some app modes unlock with progress. Daily stamps stay on this device and do not sync with the apps. Finish any game each day to keep your streak.<br><a href="../privacy/">Privacy</a> · <a href="../">Tessera home</a></footer></main></body></html>
