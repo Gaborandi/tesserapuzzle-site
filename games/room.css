@@ -1,0 +1,14 @@
+/* Continuous colour from the gallery, without changing board or hit geometry. */
+@font-face{font-family:Fraunces;src:url(assets/fraunces.ttf) format('truetype');font-weight:700;font-display:swap}
+body,body.play-page{--sky-ink:#292950;--halo:#605ca244;background:radial-gradient(ellipse at 81% 14%,var(--halo),transparent 53%),linear-gradient(160deg,var(--sky-ink),#10101c 73%);background-attachment:fixed;min-height:100vh}
+body.tint{--sky-ink:#432839;--halo:#c05d4144}
+body.lapse{--sky-ink:#11393a;--halo:#50887947}
+body.neon{--sky-ink:#101838;--halo:#28729652}
+body:has(.sky){--sky-ink:#141d38;--halo:#4b3c7252}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle,#fbf3c857 .8px,transparent 1.2px) 12px 18px/157px 179px,radial-gradient(circle,#a0d3f470 .7px,transparent 1px) 29px 47px/223px 139px;pointer-events:none}
+.play-page h1,.play-page .brand{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.04em}
+.play-page .brand:before{content:"";background:url(assets/mark.svg) center/contain no-repeat;width:24px;height:24px;margin-right:6px}
+.play-page .stage{box-shadow:0 14px 38px #04061040}
+.play-page .button{transition:transform .18s}
+.play-page .button:active{transform:translateY(1px)}
+@media(prefers-reduced-motion:reduce){.play-page .button{transition:none}}

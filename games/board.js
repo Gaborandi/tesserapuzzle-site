@@ -8,9 +8,10 @@
   board.setAttribute('aria-hidden','true');
   puzzle.grid.flat().forEach((number,i)=>{
     const tile=document.createElement('span'), region=solution[i];
+    tile.dataset.region=region;
     if(solution.indexOf(region)===i){
       tile.style.background=['#a53f42','#136659','#276590','#855707','#74529b'][region];
-      tile.textContent='ABCDE'[region];
+      tile.classList.add('fixed');
     }
     const digit=document.createElement('b');
     digit.textContent=number;

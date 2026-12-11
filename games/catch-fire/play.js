@@ -1,7 +1,7 @@
 'use strict';
-const practice = new URLSearchParams(location.search).get('practice')==='1';
-if(practice)document.getElementById('demo').textContent='Practice sky';
-let seed=practice?7:window.GaboRound.day;
+if(new URLSearchParams(location.search).get('practice')==='1'){
+document.getElementById('demo').textContent='Practice sky';
+let seed=7;
 function pick(n){ seed=(Math.imul(seed,1664525)+1013904223)>>>0;return (seed>>>8)%n; }
 const sky=document.querySelector('.sky'),svg=sky.querySelector('svg'),statusLine=document.getElementById('status');
 const points=Array.from({length:9},(_,i)=>[50+147*(i%3)+pick(17)-8,47+103*Math.floor(i/3)+pick(11)-5]);
@@ -45,3 +45,67 @@ function light(i){
   step([i]);
 }
 document.getElementById('reset').onclick=reset;
+} else {
+  const sky=document.querySelector('.sky'), statusLine=document.getElementById('status');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const index=window.GaboRound.day%window.FireSkies.length;
+  const {stars,times,reach}=window.FireSkies[index];
+  const [intro,help]=document.querySelectorAll('.play-description');
+  intro.textContent='Tap one star to light all nine. Each star that catches fire sends out its own wave.';
+  help.textContent='Gold stars send a fan of light. Red dwarfs send a ring. The dotted edges show how far each wave travels. Find a star that can start the whole chain.';
+  sky.classList.add('wave-sky');
+  const svg=sky.querySelector('svg');
+  svg.setAttribute('viewBox','0 0 360 456');
+  const shape=([x,y,type,a],cls)=>{
+    const point=t=>[x+135*Math.cos(t),y+135*Math.sin(t)].join(' ');
+    const half=65*Math.PI/180;
+    const el=document.createElementNS(svg.namespaceURI,'path');
+    const path=type==='d'?'M'+(x-80)+' '+y+'a80 80 0 1 0 160 0a80 80 0 1 0 -160 0':
+      'M'+x+' '+y+'L'+point(a-half)+'A135 135 0 0 1 '+point(a+half)+'Z';
+    el.setAttribute('d',path);el.setAttribute('class',cls);
+    el.style.transformOrigin=x+'px '+y+'px';
+    el.style.setProperty('--speed',(type==='d'?80:135)/230+'s');
+    return el;
+  };
+  const pulses=stars.map(star=>shape(star,'pulse'));
+  svg.replaceChildren(...stars.map(s=>shape(s,'cone')),...pulses);
+  const buttons=stars.map(([x,y,t],i)=>{
+    const b=document.createElement('button');
+    b.className='star'+(t==='d'?' dwarf':'');
+    b.style.left=x/360*100+'%';b.style.top=y/456*100+'%';b.textContent=i+1;
+    b.setAttribute('aria-label',(t==='d'?'Red dwarf ':'Sun ')+(i+1)+(reach[i].length?', reaches '+reach[i].map(j=>j+1).join(' and '):', end of chain'));
+    b.onclick=()=>light(i);
+    sky.append(b);
+    return b;
+  });
+  let queue=[];
+  function reset(){
+    queue.forEach(clearTimeout);queue=[];
+    pulses.forEach(p=>p.classList.remove('firing'));
+    buttons.forEach(b=>b.classList.remove('lit'));
+    statusLine.textContent='Choose a starting star.';
+  }
+  function light(i){
+    reset();
+    let still=reduced.matches;
+    try{still=still||localStorage.getItem('gabo.gallery.motion')==='pause'}catch{}
+    const row=times[i], total=row.filter(t=>t>=0).length;
+    let lit=0;
+    statusLine.textContent='Star '+(i+1)+' is lighting up…';
+    row.forEach((t,j)=>{
+      if(t<0)return;
+      function fire(){
+        buttons[j].classList.add('lit');
+        if(!still)pulses[j].classList.add('firing');
+        lit++;
+        statusLine.textContent=lit+' of 9 lit.';
+        if(lit===total){
+          if(lit===9){statusLine.textContent='All nine lit! Star '+(i+1)+' reached the whole sky.';window.GaboRound.finish()}
+          else statusLine.textContent+=' Try a star whose wave reaches another group.';
+        }
+      }
+      if(still)fire();else queue.push(setTimeout(fire,t));
+    });
+  }
+  document.getElementById('reset').onclick=reset;
+}

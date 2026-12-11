@@ -79,14 +79,21 @@ function tap(index) {
   const before = current[index];
   const plantIndex = plants.indexOf(before);
   current[index] = plantIndex >= 0 ? plants[plantIndex + 1] : water[(water.indexOf(before) + 1) % water.length];
+  // An existing cloud, rain or water can also act on the tile just tapped.
+  // The mobile engine permits each plant to receive only one cascade per tap.
+  const grows = (weather, plant) =>
+    (weather === 'rain' && ['seed','sprout','bush'].includes(plant)) ||
+    (weather === 'water' && ['seed','sprout'].includes(plant)) ||
+    (weather === 'cloud' && plant === 'bush');
+  const nearby = neighbors(index).filter(n=>n>=0);
+  if (plantIndex >= 0 && nearby.some(n=>grows(current[n],current[index]))) {
+    current[index] = plants[plantIndex + 2];
+  }
   const after = current[index];
-  const advances = after === 'rain' ? ['seed','sprout','bush'] : after === 'water' ? ['seed','sprout'] : after === 'cloud' ? ['bush'] : [];
-  for (const neighbor of neighbors(index)) {
+  for (const neighbor of nearby) {
     const plant = current[neighbor];
-    const replacement = advances.includes(plant) ? plants[plants.indexOf(plant) + 1] :
-      after === 'rain' && plant === 'soil' ? 'seed' : null;
-    if (replacement) {
-      current[neighbor] = replacement;
+    if (grows(after,plant) || (after === 'rain' && plant === 'soil')) {
+      current[neighbor] = plant === 'soil' ? 'seed' : plants[plants.indexOf(plant)+1];
       changed.push(neighbor);
     }
   }

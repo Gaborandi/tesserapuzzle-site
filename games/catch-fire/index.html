@@ -2,13 +2,25 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catch Fire · One spark · Gaborandi</title>
 <link rel="canonical" href="https://gaborandi.github.io/tesserapuzzle-site/games/catch-fire/">
-<link rel="icon" href="../assets/catch-fire.png"><link rel="stylesheet" href="../games.css"><link rel="stylesheet" href="../play.css">
-<script src="../games.js?v=1211" defer></script><script src="../round.js?v=1211" defer></script><script src="play.js?v=1211" defer></script>
+<link rel="icon" href="../assets/catch-fire.png"><link rel="stylesheet" href="../games.css"><link rel="stylesheet" href="../play.css"><link rel="stylesheet" href="../room.css?v=1211e">
+<script src="../games.js?v=1211" defer></script><script src="../round.js?v=1211" defer></script><script src="waves.js?v=1211e" defer></script><script src="play.js?v=1211e" defer></script>
 <style>
 .stage{background:#0b1528;--outline:#465370}.sky{width:min(100%,420px);aspect-ratio:1.32;position:relative;margin:auto}
 svg{width:100%;height:100%}.star{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;font:16px system-ui;border:1px solid #9db5d4;color:white;background:#162844;border-radius:50%;cursor:pointer}
 .star:before{content:'✦';display:block;line-height:16px;color:#ffda92}.star.lit{background:#ffda92;color:#181c27}.lit:before{color:#181c27}
 .star:hover{border:2px solid white}#status{text-align:center}
+
+.wave-sky{aspect-ratio:360/456;width:min(100%,360px);border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 65% 64%,#39345b,transparent 58%),radial-gradient(ellipse at top,#1f3959,#0a1126)}
+.wave-sky:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#d9f5ff9c .85px,transparent 1px) 0 0/67px 73px,radial-gradient(circle,#fff5d68c .7px,transparent 1px) 7px 12px/51px 61px}
+.wave-sky .star{width:clamp(32px,9.8vw,44px);height:clamp(32px,9.8vw,44px);font-weight:700;font-size:14px;padding:0;border:1.5px solid #ffdd9b;color:#fff3c9;background:#3c2b23;box-shadow:0 0 13px #ffa75899}
+.wave-sky .star:before{content:none}
+.wave-sky .dwarf{border-color:#ff8d89;background:#622638}
+.wave-sky .lit{color:#2e1807;background:#ffe2a3;box-shadow:0 0 9px #fdb562,0 0 28px #ffa138}
+.wave-sky svg{display:block}
+.wave-sky .cone{fill:#ffda8030;stroke:#ffdc8b80;stroke-dasharray:5 4}
+.wave-sky .pulse{fill:#ffe37544;stroke:#fff3b0;stroke-width:2;transform:scale(.03);opacity:0}
+.wave-sky .firing{animation:spread var(--speed) linear forwards}
+@keyframes spread{0%{opacity:1}85%{opacity:.85}100%{opacity:0;transform:scale(1)}}
 </style></head>
 <body class="play-page"><header class="masthead shell"><a class="brand" href="../">Gaborandi</a><a href="../">All games</a></header>
 <main class="shell"><div class="play-shell"><h1>Catch Fire</h1>

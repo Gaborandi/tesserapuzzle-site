@@ -17,6 +17,12 @@ let started;
 let animation;
 let phase = 'ready';
 
+// Match the mobile HitJudge's 0.01 degree tolerance, including arcs over zero.
+function inside(angle, center, half) {
+  const a=wrap(angle), s=wrap(center-half), e=wrap(center+half);
+  return s<=e ? a>=s-.01 && a<=e+.01 : a>=s-.01 || a<=e+.01;
+}
+
 function publishBoard() {
   const width = arcWidth();
   target.style.setProperty('--target-angle', wrap(centers[attempt] - width / 2) + 'deg');
@@ -68,8 +74,7 @@ strike.addEventListener('click', () => {
   stop();
   const angle = angleAt(performance.now());
   needle.style.setProperty('--rotation', angle + 'deg');
-  const offset = Math.abs(wrap(angle - centers[attempt] + 180) - 180);
-  const hit = offset <= arcWidth() / 2;
+  const hit = inside(angle, centers[attempt], arcWidth() / 2);
   if (hit) hits++;
   publishBoard();
   if (attempt === centers.length - 1) {
