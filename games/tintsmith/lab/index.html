@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mix 21 historical artist pigments with a real 36-band Kubelka-Munk spectral engine. Play the daily color mixing puzzle, see why yellow ochre + charcoal makes olive green, or find pigment recipes for any hex color.">
+  <meta name="theme-color" content="#f6f1e7">
+  <meta property="og:title" content="Tintsmith Studio Lab — Why RGB Lies & Daily Subtractive Pigment Puzzle">
+  <meta property="og:description" content="There is no green paint: mix Yellow Ochre + Charcoal in a 36-band Kubelka-Munk pigment engine, play today’s daily shade, or convert any hex color into artist pigments.">
+  <link rel="canonical" href="https://gaborandi.github.io/tesserapuzzle-site/games/tintsmith/lab/">
+  <link rel="icon" href="../../assets/tintsmith.jpg">
+  <link rel="stylesheet" href="lab.css">
+  <script src="pigment-engine.js" defer></script>
+  <script src="lab.js" defer></script>
+  <title>Tintsmith Studio Lab — Daily Color Mixing Puzzle & Kubelka-Munk Pigment Engine</title>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a href="../../">Gaborandi Studio</a>
+      <nav class="topbar-links" aria-label="Navigation">
+        <a href="../">Quick Demo</a>
+        <a href="https://gaborandi.github.io/tintsmith-site/">Website</a>
+        <a href="https://apps.apple.com/app/id6820236077">iOS App Store ↗</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">36-Band Kubelka–Munk Spectral Engine · 21 Historical Pigments</p>
+      <h1>Tintsmith Studio Lab</h1>
+      <p>Real pigments don’t mix like RGB pixels. Play today’s daily pigment challenge, inspect why <strong>Yellow Ochre + Charcoal makes olive green</strong>, or find artist pigment recipes for any hex color.</p>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Lab modes">
+      <button type="button" class="tab" role="tab" data-tab="daily" aria-selected="true">Daily Pigment Puzzle</button>
+      <button type="button" class="tab" role="tab" data-tab="rgb" aria-selected="false">Why RGB Lies (Spectrum)</button>
+      <button type="button" class="tab" role="tab" data-tab="studio" aria-selected="false">21-Pigment Studio &amp; Hex Finder</button>
+    </div>
+
+    <!-- TAB 1: DAILY PIGMENT CHALLENGE -->
+    <section id="panel-daily" class="panel active" aria-labelledby="dailyTitle">
+      <div class="card">
+        <div class="card-head">
+          <h2 id="dailyTitle" class="card-title">The First Green</h2>
+          <span id="dailyMeta" class="card-meta">Daily Challenge</span>
+        </div>
+        <p id="dailyStory" class="subtitle"></p>
+
+        <div class="swatches">
+          <div class="swatch-box">
+            <div id="dailyTargetSwatch" class="swatch-fill"></div>
+            <div class="swatch-cap"><strong>Target shade</strong><span id="dailyTargetHex" class="mono"></span></div>
+            <div id="dailyTargetNotation" class="notation-line"></div>
+          </div>
+          <div class="swatch-box">
+            <div id="dailyMixSwatch" class="swatch-fill"></div>
+            <div class="swatch-cap"><strong>Your bowl</strong><span id="dailyMixHex" class="mono"></span></div>
+            <div id="dailyMixNotation" class="notation-line"></div>
+          </div>
+        </div>
+
+        <div class="drop-strip">
+          <div id="dailyDrops" class="drops" aria-hidden="true"></div>
+          <span id="dailyCount" class="mono">0 / 6 drops</span>
+          <div class="toggles">
+            <label><input type="checkbox" id="toggleDryBowl"> Dry bowl (predict)</label>
+            <label><input type="checkbox" id="toggleNotation"> Colorblind notation</label>
+          </div>
+        </div>
+
+        <div id="dailyPigments" class="pigment-list"></div>
+
+        <div class="actions">
+          <button type="button" id="dailyMixBtn" class="btn primary" disabled>Mix Bowl</button>
+          <button type="button" id="dailyClearBtn" class="btn">Rinse Bowl</button>
+          <button type="button" id="dailyShareBtn" class="btn gold" hidden>Share result</button>
+          <button type="button" id="dailyNextBtn" class="btn">Try another shade →</button>
+        </div>
+
+        <div id="dailyFeedback" class="feedback" role="status"></div>
+        <div id="dailyHistory" class="history"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: WHY RGB LIES -->
+    <section id="panel-rgb" class="panel" aria-label="Why RGB Lies Spectral Comparison">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Why RGB Mixing Lies</h2>
+          <span id="rgbKmDelta" class="card-meta">ΔE00 comparison</span>
+        </div>
+        <p class="subtitle">Pick a classic pigment paradox or any two of Tintsmith’s 21 historical pigments. Compare naive digital sRGB averaging against 36-band Kubelka–Munk subtractive mixing.</p>
+
+        <div id="rgbPresets" class="presets"></div>
+
+        <div class="compare-controls">
+          <div class="control-box">
+            <label for="selPigmentA">Pigment A · <span id="valA">5 parts</span></label>
+            <select id="selPigmentA"></select>
+            <input type="range" id="rangeA" min="1" max="8" value="5">
+          </div>
+          <div class="control-box">
+            <label for="selPigmentB">Pigment B · <span id="valB">1 part</span></label>
+            <select id="selPigmentB"></select>
+            <input type="range" id="rangeB" min="1" max="8" value="1">
+          </div>
+        </div>
+
+        <div class="swatches">
+          <div class="swatch-box">
+            <div id="naiveRgbSwatch" class="swatch-fill"></div>
+            <div class="swatch-cap"><strong>Digital RGB average</strong><span id="naiveRgbHex" class="mono"></span></div>
+          </div>
+          <div class="swatch-box">
+            <div id="kmSwatch" class="swatch-fill"></div>
+            <div class="swatch-cap"><strong>Kubelka–Munk pigment</strong><span id="kmHex" class="mono"></span></div>
+          </div>
+        </div>
+
+        <div class="spectrum-wrap">
+          <div class="spectrum-head">
+            <strong>Spectral Reflectance R(λ) · 380nm–730nm</strong>
+            <div class="spectrum-legend">
+              <span class="legend-item"><span class="legend-line" style="background:#777;border-bottom:1px dashed #222"></span><span id="legendA">Pigment A</span></span>
+              <span class="legend-item"><span class="legend-line" style="background:#aaa"></span><span id="legendB">Pigment B</span></span>
+              <span class="legend-item"><span class="legend-line" style="background:#2b241d;height:4px"></span>Mixed R∞(λ)</span>
+            </div>
+          </div>
+          <canvas id="spectrumCanvas" aria-label="36-band spectral reflectance graph"></canvas>
+        </div>
+
+        <div id="rgbExplainer" class="explainer"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FREE 21-PIGMENT STUDIO + HEX RECIPE FINDER -->
+    <section id="panel-studio" class="panel" aria-label="21-Pigment Free Studio and Hex Recipe Finder">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">21-Pigment Studio &amp; Hex Recipe Finder</h2>
+          <span class="card-meta">Click to add · Shift+Click to remove</span>
+        </div>
+
+        <div class="finder-bar">
+          <input type="color" id="hexPicker" value="#5E7348" aria-label="Pick target color">
+          <input type="text" id="hexInput" value="#5E7348" aria-label="Target hex code" maxlength="7">
+          <button type="button" id="findRecipeBtn" class="btn primary">Find Artist Pigment Recipe</button>
+          <button type="button" id="studioClearBtn" class="btn">Rinse Bowl</button>
+          <label style="font-size:13px;color:var(--ink-soft);display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="toggleGlaze"> Glaze mode (Beer–Lambert)
+          </label>
+        </div>
+        <div id="finderResult" style="margin-bottom:14px;"></div>
+
+        <div class="swatch-box" style="margin-bottom:16px;">
+          <div id="studioSwatch" class="swatch-fill" style="height:96px;"></div>
+          <div class="swatch-cap">
+            <strong id="studioRecipe">No pigments yet</strong>
+            <span id="studioHex" class="mono"></span>
+          </div>
+          <div id="studioLab" class="notation-line"></div>
+        </div>
+
+        <div id="studioPalettes"></div>
+      </div>
+    </section>
+
+    <aside class="cta-banner">
+      <div>
+        <h3>Restore 12 paintings &amp; 240+ color plates on iOS</h3>
+        <p>Tintsmith runs this exact 36-band spectral engine offline in native Swift 6 &amp; Metal—with tactile swirl mixing, colorblind notation, daily salons, and 50 Masters palettes. Free to start; no subscriptions.</p>
+      </div>
+      <a class="btn gold" href="https://apps.apple.com/app/id6820236077">Get Tintsmith on the App Store →</a>
+    </aside>
+
+    <footer class="site-footer">
+      <span>© 2026 Gaborandi · Simulated spectral model inspired by subtractive paint mixing</span>
+      <span><a href="../">Quick Demo</a> · <a href="../../">All Games</a> · <a href="https://gaborandi.github.io/tintsmith-site/privacy/">Privacy</a></span>
+    </footer>
+  </div>
+</body>
+</html>
