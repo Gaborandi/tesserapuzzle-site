@@ -27,6 +27,8 @@
 
   var I18N = {
     ar: {
+      "showcase.title": "ظهر نمط Restore في عرض الألعاب المستقلة لمدة 15 ثانية من Lone Wulf Studio لعام 2026",
+      "showcase.watch": "شاهد المقطع على YouTube عند 40:54",
       "support.language.title": "كيف أغيّر لغة اللعبة؟",
       "game.languages": "في اللعبة، افتح الإعدادات واختر اللغة. يمكنك اللعب بالإنجليزية أو الإسبانية أو البرتغالية البرازيلية أو الألمانية أو الفرنسية أو اليابانية.",
       "game.restore": "في نمط Restore، بدّل مكان بلاطتين متجاورتين لإكمال منطقة مرقّمة. يختفي بلاط المنطقة، وقد يُكمل البلاط المتساقط منطقة أخرى.",
@@ -212,6 +214,8 @@
       "support.modes.body": "Logic: ارسم مناطق لا يتكرر فيها رقم. Chroma: امزج الألوان للوصول إلى هدف. Equate: اجمع أرقاماً بعمليات رياضية للوصول إلى قيمة."
     },
     es: {
+      "showcase.title": "Tessera en el Indie Game 15 Second Showcase 2026 de Lone Wulf Studio",
+      "showcase.watch": "Ver Restore en YouTube en el minuto 40:54",
       "support.language.title": "¿Cómo cambio el idioma del juego?",
       "game.languages": "En el juego, abre Ajustes y elige Idioma. Puedes jugar en inglés, español, portugués de Brasil, alemán, francés o japonés.",
       "game.restore": "En Restore, intercambia dos fichas adyacentes para completar una región numerada. Sus fichas desaparecen y las que caen pueden completar otra región.",
@@ -397,6 +401,8 @@
       "support.modes.body": "Logic: dibuja territorios donde no se repite ningun numero. Chroma: mezcla colores para igualar un objetivo. Equate: agrupa numeros con operaciones para alcanzar un valor."
     },
     fr: {
+      "showcase.title": "Tessera au Indie Game 15 Second Showcase 2026 de Lone Wulf Studio",
+      "showcase.watch": "Voir Restore sur YouTube à 40:54",
       "support.language.title": "Comment changer la langue du jeu ?",
       "game.languages": "Dans le jeu, ouvrez les réglages et choisissez la langue. Vous pouvez jouer en anglais, en espagnol, en portugais du Brésil, en allemand, en français ou en japonais.",
       "game.restore": "Dans Restore, échangez deux cases voisines pour compléter une région numérotée. Ses cases disparaissent et celles qui tombent peuvent compléter une autre région.",
@@ -585,6 +591,8 @@
 
   var EXTENDED_I18N = {
     de: {
+      "showcase.title": "Tessera im Indie Game 15 Second Showcase 2026 von Lone Wulf Studio",
+      "showcase.watch": "Restore auf YouTube ab 40:54 ansehen",
       "support.language.title": "Wie ändere ich die Spielsprache?",
       "game.languages": "Öffne im Spiel die Einstellungen und wähle die Sprache. Du kannst auf Englisch, Spanisch, brasilianischem Portugiesisch, Deutsch, Französisch oder Japanisch spielen.",
       "game.restore": "Tausche in Restore zwei benachbarte Plättchen, um ein Zahlengebiet zu vervollständigen. Seine Plättchen verschwinden. Die nachrückenden Plättchen können ein weiteres Gebiet vervollständigen.",
@@ -666,6 +674,8 @@
       "support.response": "Wir antworten normalerweise innerhalb von 24-48 Stunden."
     },
     pt: {
+      "showcase.title": "Tessera no Indie Game 15 Second Showcase 2026 da Lone Wulf Studio",
+      "showcase.watch": "Veja Restore no YouTube a partir de 40:54",
       "support.language.title": "Como mudo o idioma do jogo?",
       "game.languages": "No jogo, abra as configurações e escolha o idioma. Você pode jogar em inglês, espanhol, português do Brasil, alemão, francês ou japonês.",
       "game.restore": "Em Restore, troque duas peças vizinhas de lugar para completar uma região numerada. As peças dessa região desaparecem, e as que caem podem completar outra região.",
@@ -744,6 +754,8 @@
       "support.response": "Normalmente respondemos em 24-48 horas."
     },
     it: {
+      "showcase.title": "Tessera all’Indie Game 15 Second Showcase 2026 di Lone Wulf Studio",
+      "showcase.watch": "Guarda Restore su YouTube a 40:54",
       "support.language.title": "Come cambio la lingua del gioco?",
       "game.languages": "Nel gioco, apri le impostazioni e scegli la lingua. Puoi giocare in inglese, spagnolo, portoghese brasiliano, tedesco, francese o giapponese.",
       "game.restore": "In Restore, scambia due tessere adiacenti per completare una regione numerata. Le tessere della regione scompaiono e quelle che cadono possono completare un’altra regione.",
@@ -797,6 +809,8 @@
       "support.response": "Di solito rispondiamo entro 24-48 ore."
     },
     ja: {
+      "showcase.title": "Lone Wulf Studio の Indie Game 15 Second Showcase 2026 で紹介されました",
+      "showcase.watch": "YouTube で Restore を見る（40:54 から）",
       "support.language.title": "ゲームの言語を変更するには？",
       "game.languages": "ゲーム内の設定で言語を選べます。対応言語は英語、スペイン語、ポルトガル語（ブラジル）、ドイツ語、フランス語、日本語です。",
       "game.restore": "Restoreでは、隣り合うタイルを入れ替えて、数字のエリアを完成させます。そのエリアのタイルが消え、落ちてきたタイルで別のエリアが完成することもあります。",
@@ -850,6 +864,8 @@
       "support.response": "通常 24-48 時間以内に返信します。"
     },
     ko: {
+      "showcase.title": "Lone Wulf Studio의 2026 Indie Game 15 Second Showcase에 소개된 Tessera",
+      "showcase.watch": "YouTube에서 Restore 보기 (40:54부터)",
       "support.language.title": "게임 언어는 어떻게 바꾸나요?",
       "game.languages": "게임 설정에서 언어를 선택하세요. 영어, 스페인어, 브라질 포르투갈어, 독일어, 프랑스어, 일본어로 플레이할 수 있습니다.",
       "game.restore": "Restore에서는 이웃한 두 타일의 위치를 바꿔 숫자 구역을 완성합니다. 완성한 구역의 타일이 사라지고, 떨어지는 타일이 다른 구역을 완성할 수도 있습니다.",
@@ -902,6 +918,8 @@
       "support.response": "보통 24-48시간 안에 답변합니다."
     },
     zh: {
+      "showcase.title": "Tessera 亮相 Lone Wulf Studio 2026 独立游戏 15 秒展映",
+      "showcase.watch": "在 YouTube 上观看 Restore（从 40:54 开始）",
       "support.language.title": "如何更改游戏语言？",
       "game.languages": "在游戏设置中选择语言。游戏支持英语、西班牙语、巴西葡萄牙语、德语、法语和日语。",
       "game.restore": "在 Restore 模式中，交换两个相邻的方块，完成一个数字区域。该区域的方块会消除，落下的方块还有可能完成另一个区域。",
@@ -954,6 +972,8 @@
       "support.response": "我们通常会在 24-48 小时内回复。"
     },
     ru: {
+      "showcase.title": "Tessera в Indie Game 15 Second Showcase 2026 от Lone Wulf Studio",
+      "showcase.watch": "Смотреть Restore на YouTube с 40:54",
       "support.language.title": "Как изменить язык игры?",
       "game.languages": "Откройте настройки игры и выберите язык. Можно играть на английском, испанском, бразильском португальском, немецком, французском или японском.",
       "game.restore": "В режиме Restore поменяйте местами две соседние плитки, чтобы заполнить область числами. Её плитки исчезнут, а падающие плитки могут заполнить ещё одну область.",
@@ -1006,6 +1026,8 @@
       "support.response": "Обычно мы отвечаем в течение 24-48 часов."
     },
     tr: {
+      "showcase.title": "Tessera, Lone Wulf Studio’nun 2026 Indie Game 15 Second Showcase etkinliğinde yer aldı",
+      "showcase.watch": "Restore’u YouTube’da 40:54’ten itibaren izle",
       "support.language.title": "Oyunun dilini nasıl değiştiririm?",
       "game.languages": "Oyunda ayarları açıp dili seçin. İngilizce, İspanyolca, Brezilya Portekizcesi, Almanca, Fransızca veya Japonca oynayabilirsiniz.",
       "game.restore": "Restore modunda, sayılı bir bölgeyi tamamlamak için komşu iki taşı yer değiştirin. Bölgedeki taşlar kaybolur ve düşen taşlar başka bir bölgeyi tamamlayabilir.",
@@ -1058,6 +1080,8 @@
       "support.response": "Genellikle 24-48 saat içinde yanıt veririz."
     },
     hi: {
+      "showcase.title": "Lone Wulf Studio के 2026 Indie Game 15 Second Showcase में टेसेरा",
+      "showcase.watch": "YouTube पर 40:54 से Restore देखें",
       "support.language.title": "गेम की भाषा कैसे बदलें?",
       "game.languages": "गेम की सेटिंग्स खोलकर भाषा चुनें। आप अंग्रेज़ी, स्पेनिश, ब्राज़ीली पुर्तगाली, जर्मन, फ़्रेंच या जापानी में खेल सकते हैं।",
       "game.restore": "Restore में पास-पास की दो टाइलों की जगह बदलकर अंकों वाला एक क्षेत्र पूरा करें। उस क्षेत्र की टाइलें हट जाती हैं और नीचे गिरती टाइलों से एक और क्षेत्र पूरा हो सकता है।",
@@ -1110,6 +1134,8 @@
       "support.response": "हम आमतौर पर 24-48 घंटों में जवाब देते हैं।"
     },
     id: {
+      "showcase.title": "Tessera tampil di Indie Game 15 Second Showcase 2026 dari Lone Wulf Studio",
+      "showcase.watch": "Tonton Restore di YouTube mulai 40:54",
       "support.language.title": "Bagaimana cara mengubah bahasa game?",
       "game.languages": "Buka pengaturan dalam game dan pilih bahasa. Anda dapat bermain dalam bahasa Inggris, Spanyol, Portugis Brasil, Jerman, Prancis, atau Jepang.",
       "game.restore": "Di Restore, tukar posisi dua ubin yang bersebelahan untuk melengkapi suatu wilayah angka. Ubin di wilayah itu menghilang, dan ubin yang jatuh bisa melengkapi wilayah lain.",
@@ -1162,6 +1188,8 @@
       "support.response": "Kami biasanya merespons dalam 24-48 jam."
     },
     nl: {
+      "showcase.title": "Tessera in de Indie Game 15 Second Showcase 2026 van Lone Wulf Studio",
+      "showcase.watch": "Bekijk Restore op YouTube vanaf 40:54",
       "support.language.title": "Hoe verander ik de taal van het spel?",
       "game.languages": "Open in het spel de instellingen en kies je taal. Je kunt spelen in het Engels, Spaans, Braziliaans-Portugees, Duits, Frans of Japans.",
       "game.restore": "Verwissel in Restore twee aangrenzende tegels om een gebied met cijfers te voltooien. De tegels in dat gebied verdwijnen en de vallende tegels kunnen een volgend gebied voltooien.",
@@ -1214,6 +1242,8 @@
       "support.response": "We reageren meestal binnen 24-48 uur."
     },
     pl: {
+      "showcase.title": "Tessera w Indie Game 15 Second Showcase 2026 od Lone Wulf Studio",
+      "showcase.watch": "Obejrzyj Restore w YouTube od 40:54",
       "support.language.title": "Jak zmienić język gry?",
       "game.languages": "Otwórz ustawienia gry i wybierz język. Możesz grać po angielsku, hiszpańsku, portugalsku w odmianie brazylijskiej, niemiecku, francusku lub japońsku.",
       "game.restore": "W trybie Restore zamień miejscami dwa sąsiednie kafelki, aby uzupełnić obszar z liczbami. Jego kafelki znikną, a spadające kafelki mogą uzupełnić kolejny obszar.",
@@ -1266,6 +1296,8 @@
       "support.response": "Zwykle odpowiadamy w ciągu 24-48 godzin."
     },
     sv: {
+      "showcase.title": "Tessera i Lone Wulf Studios Indie Game 15 Second Showcase 2026",
+      "showcase.watch": "Se Restore på YouTube från 40:54",
       "support.language.title": "Hur ändrar jag spelets språk?",
       "game.languages": "Öppna spelets inställningar och välj språk. Du kan spela på engelska, spanska, brasiliansk portugisiska, tyska, franska eller japanska.",
       "game.restore": "Byt plats på två intilliggande brickor i Restore för att fylla ett sifferområde. Områdets brickor försvinner och de fallande brickorna kan fylla ett nytt område.",
@@ -1318,6 +1350,8 @@
       "support.response": "Vi svarar vanligtvis inom 24-48 timmar."
     },
     vi: {
+      "showcase.title": "Tessera góp mặt trong Indie Game 15 Second Showcase 2026 của Lone Wulf Studio",
+      "showcase.watch": "Xem Restore trên YouTube từ 40:54",
       "support.language.title": "Làm thế nào để đổi ngôn ngữ trò chơi?",
       "game.languages": "Mở phần cài đặt trong trò chơi để chọn ngôn ngữ. Bạn có thể chơi bằng tiếng Anh, Tây Ban Nha, Bồ Đào Nha (Brazil), Đức, Pháp hoặc Nhật.",
       "game.restore": "Trong Restore, đổi chỗ hai ô liền kề để hoàn thành một vùng số. Các ô trong vùng đó biến mất và những ô rơi xuống có thể hoàn thành một vùng khác.",
@@ -1455,6 +1489,17 @@
   }
 
   document.addEventListener("DOMContentLoaded", function () {
+    // Only the showcase landing link gets these fixed campaign labels.
+    if (new URLSearchParams(location.search).get("src") === "lonewulf" && document.getElementById("showcase")) {
+      document.querySelectorAll(".actions a, .footer-download").forEach(function (link) {
+        var url = new URL(link.href);
+        if (url.hostname === "apps.apple.com") url.searchParams.set("ct", "lw26_restore");
+        else if (url.hostname === "play.google.com") url.searchParams.set("referrer", "utm_source=lonewulf&utm_medium=social&utm_campaign=lw26_restore");
+        else if (url.origin === location.origin && url.pathname.endsWith("/play/01/")) url.searchParams.set("src", "lonewulf");
+        else return;
+        link.href = url.href;
+      });
+    }
     captureDefaults();
     setupSelectors();
     applyLanguage(getInitialLang(), false);

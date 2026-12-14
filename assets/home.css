@@ -208,6 +208,13 @@ h1 { max-width: 690px; color: #fff; font-size: 92px; line-height: 0.9; font-weig
 .hero-next { position: absolute; left: 50%; bottom: 14px; width: 44px; height: 30px; transform: translateX(-50%); display: grid; place-items: center; }
 .hero-next span { width: 11px; height: 11px; border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(45deg) translate(-2px, -2px); }
 
+.showcase { background: #211941; display: flex; justify-content: center; padding: 0 20px; }
+.showcase a { display: flex; align-items: center; gap: 16px; padding: 18px 0; color: white; text-decoration: none; font-size: 16px; line-height: 1.45; }
+.showcase svg { flex: none; }
+.showcase strong { display: block; }
+.showcase span span { color: #d6ceff; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.showcase a:hover span span { color: white; }
+.showcase a:focus-visible { outline: 3px solid #ffda70; outline-offset: -2px; }
 .band { width: 100%; }
 .section { width: min(var(--content), calc(100% - 32px)); margin: 0 auto; padding: 86px 0; }
 .band-light { color: var(--dark-text); background: var(--paper); }
