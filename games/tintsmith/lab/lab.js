@@ -135,10 +135,6 @@
   }
   tabs.forEach((btn) => btn.addEventListener('click', () => selectTab(btn.dataset.tab)));
 
-  // Support deep links like #rgb or #studio
-  const hashTab = location.hash.replace('#', '');
-  if (['daily', 'rgb', 'studio'].includes(hashTab)) selectTab(hashTab);
-
   // ---------- TAB 1: DAILY PIGMENT CHALLENGE ----------
   let challengeIndex = (DAILY_NUMBER - 1) % DAILY_CHALLENGES.length;
   let isPracticeMode = false;
@@ -705,6 +701,15 @@
   elRangeB.value = String(RGB_PRESETS[0].uB);
   updateRgbComparison();
   renderStudio();
+
+  // Support deep links like #rgb or #studio after all tabs are initialized
+  function applyHashTab() {
+    const hashTab = location.hash.replace('#', '');
+    if (['daily', 'rgb', 'studio'].includes(hashTab)) selectTab(hashTab);
+  }
+  applyHashTab();
+  window.addEventListener('hashchange', applyHashTab);
+
   window.addEventListener('resize', () => {
     if (document.getElementById('panel-rgb').classList.contains('active')) drawSpectrum();
   });
