@@ -265,6 +265,29 @@
     elDailyMixBtn.disabled = used === 0;
   }
 
+  function recordDailyStreak() {
+    try {
+      const key = 'tintsmith_lab_streak_v1';
+      const data = JSON.parse(localStorage.getItem(key) || '{}');
+      if (data.lastDay === TODAY_UTC_DAY) return data.streak || 1;
+      const streak = data.lastDay === TODAY_UTC_DAY - 1 ? (data.streak || 0) + 1 : 1;
+      localStorage.setItem(key, JSON.stringify({ lastDay: TODAY_UTC_DAY, streak }));
+      return streak;
+    } catch {
+      return null;
+    }
+  }
+
+  function readDailyStreak() {
+    try {
+      const data = JSON.parse(localStorage.getItem('tintsmith_lab_streak_v1') || '{}');
+      if (data.lastDay === TODAY_UTC_DAY || data.lastDay === TODAY_UTC_DAY - 1) return data.streak || 0;
+      return 0;
+    } catch {
+      return 0;
+    }
+  }
+
   function formatRecipe(recipe) {
     return Object.entries(recipe)
       .filter(([, u]) => u > 0)
@@ -291,9 +314,12 @@
       elDailyShareBtn.hidden = false;
       elDailyFeedback.className = 'feedback win';
       const grade = de <= 0.3 ? 'Exact Master Match ★★★' : de <= 1.2 ? 'Master Match ★★★' : 'Studio Match ★★';
+      const streak = !isPracticeMode ? recordDailyStreak() : readDailyStreak();
+      const streakHtml = streak && streak > 0 ? ` · <strong>${streak}-day streak</strong>` : '';
       elDailyFeedback.innerHTML = `
-        <strong>${grade}</strong> — <strong>ΔE ${de.toFixed(2)}</strong> (${pct.toFixed(1)}% match) in ${dailyAttempts.length} ${dailyAttempts.length === 1 ? 'mix' : 'mixes'}!<br>
-        Your recipe: <code>${formatRecipe(recipeCopy)}</code>
+        <strong>${grade}</strong> — <strong>ΔE ${de.toFixed(2)}</strong> (${pct.toFixed(1)}% match) in ${dailyAttempts.length} ${dailyAttempts.length === 1 ? 'mix' : 'mixes'}${streakHtml}!<br>
+        Your recipe: <code>${formatRecipe(recipeCopy)}</code><br>
+        <span style="display:inline-block;margin-top:8px;font-size:13px;">Ready for 12 famous paintings &amp; 240+ plates? <a href="${APP_STORE_URL}" target="_blank" rel="noopener" style="font-weight:700;color:var(--ink);text-decoration:underline;">Play Tintsmith free on iOS ↗</a></span>
       `;
     } else {
       const hints = E.navigatorHints(color.lab, ch.targetColor.lab);
@@ -334,16 +360,45 @@
     const ch = currentChallenge();
     const last = dailyAttempts[dailyAttempts.length - 1];
     const bar = dailyAttempts.map((a) => (a.de <= 2.0 ? '🟩' : a.de <= 6.0 ? '🟨' : '🟫')).join('');
-    const header = isPracticeMode ? `🎨 Tintsmith Lab · ${ch.title}` : `🎨 Tintsmith Daily #${DAILY_NUMBER} · ${ch.title}`;
+    const streak = readDailyStreak();
+    const streakNote = !isPracticeMode && streak > 1 ? ` · 🔥 ${streak}-day streak` : '';
+    const header = isPracticeMode ? `🎨 Tintsmith Lab · ${ch.title}` : `🎨 Tintsmith Daily #${DAILY_NUMBER} · ${ch.title}${streakNote}`;
     const text = `${header}\n${bar} ${dailyAttempts.length} ${dailyAttempts.length === 1 ? 'mix' : 'mixes'} · ΔE ${last.de.toFixed(2)} (${last.pct.toFixed(1)}%)\nMix real subtractive pigments:\nhttps://gaborandi.github.io/tesserapuzzle-site/games/tintsmith/lab/`;
+    let copied = false;
     try {
-      if (navigator.share) await navigator.share({ text });
-      else await navigator.clipboard.writeText(text);
-      elDailyShareBtn.textContent = 'Copied result card ✓';
-      setTimeout(() => { elDailyShareBtn.textContent = 'Share result'; }, 2200);
+      if (navigator.share) {
+        await navigator.share({ text });
+        copied = true;
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
     } catch {
-      elDailyShareBtn.textContent = 'Copy failed — select text';
+      copied = false;
     }
+    if (!copied) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch {
+        copied = false;
+      }
+    }
+    elDailyShareBtn.textContent = copied ? 'Copied result card ✓' : 'Select & copy above';
+    if (!copied) {
+      const pre = document.createElement('pre');
+      pre.textContent = text;
+      pre.style.cssText = 'margin:10px 0 0;padding:10px;background:#fff;border:1px solid #d8cebd;border-radius:8px;font-size:12px;white-space:pre-wrap;user-select:all;';
+      elDailyFeedback.appendChild(pre);
+    }
+    setTimeout(() => { elDailyShareBtn.textContent = 'Share result'; }, 2400);
   });
 
   document.getElementById('toggleNotation').addEventListener('change', (e) => {
